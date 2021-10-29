@@ -1,0 +1,1 @@
+Comment installer Opentheso sur Debian : https://github.com/miledrousset/Opentheso2/blob/master/src/main/resources/install/installation_debian.pdf
