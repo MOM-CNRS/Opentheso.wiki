@@ -4,8 +4,6 @@ Bienvenue dans la documentation officielle d'Opentheso.
 
 ## 🚀 Démarrage rapide
 - [Installation sous Debian](Installation-Debian)
-- [Configuration](Configuration)
-- [Mise à jour](Mise-a-jour)
 
 ---
 
