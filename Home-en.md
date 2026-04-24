@@ -4,9 +4,7 @@ Welcome to the official Opentheso documentation.
 
 ## 🚀 Quick Start
 
-* [[Debian Installation](https://chatgpt.com/c/Installation-Debian-en)](Installation-Debian-en)
-* [[Configuration](https://chatgpt.com/c/Configuration-en)](Configuration-en)
-* [[Update](https://chatgpt.com/c/Mise-a-jour-en)](Mise-a-jour-en)
+* [Debian Installation](Installation-Debian-en)
 
 ---
 
