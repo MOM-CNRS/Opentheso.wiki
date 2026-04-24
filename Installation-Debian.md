@@ -154,6 +154,8 @@ Copier dans :
 /opt/opentheso
 ```
 
+PS: Il faut absolument mettre à jour le fichier application-prod.yaml (le fichier est à télécharger avec Opentheso) pour que le programme fonctionne.
+
 ---
 
 ## 🔐 Certificats Handle (optionnel)
@@ -280,13 +282,15 @@ sudo systemctl disable opentheso.service
 1. Télécharger la nouvelle version :
    https://github.com/miledrousset/Opentheso/releases/
 
-2. Arrêter le service :
+2. récupérer la dernière version de "application-prod.yaml" (le fichier est à télécharger avec Opentheso) et ajouter les informations manquantes à votre fichier local.
+
+3. Arrêter le service :
 
 ```bash
 sudo systemctl stop opentheso.service
 ```
 
-3. Remplacer le `.jar`
+4. Remplacer le `.jar`
 
 4. Redémarrer :
 
