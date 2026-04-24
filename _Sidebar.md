@@ -4,6 +4,10 @@
 - [[Home]]
 - [[Installation-Debian]]
 
+## 🇬🇧 English
+- [[Home-en]]
+- [[Installation-Debian-en]]
+
 ## ⚙️ Configuration
 - [[Configuration]]
 - [[Apache]]
