@@ -3,19 +3,9 @@
 ## 🚀 Démarrage
 - [[Home]]
 - [[Installation-Debian]]
+- [[KeyCloak]]
 
 ## 🇬🇧 English
 - [[Home-en]]
 - [[Installation-Debian-en]]
-
-## ⚙️ Configuration
-- [[KeyCloak]]
-- [[Configuration]]
-- [[Apache]]
-
-## 🛠️ Exploitation
-- [[Service-systemd]]
-- [[Commandes-utiles]]
-
-## 🔄 Maintenance
-- [[Mise-a-jour]]
+- [[KeyCloak-en]]
