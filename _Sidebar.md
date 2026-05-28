@@ -9,6 +9,7 @@
 - [[Installation-Debian-en]]
 
 ## ⚙️ Configuration
+- [[KeyCloak]]
 - [[Configuration]]
 - [[Apache]]
 
