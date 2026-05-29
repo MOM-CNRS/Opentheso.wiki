@@ -3,9 +3,9 @@
 ## 🚀 Démarrage
 - [[Home]]
 - [[Installation-Debian]]
-- [[KeyCloak]]
+- [[SSO]]
 
 ## 🇬🇧 English
 - [[Home-en]]
 - [[Installation-Debian-en]]
-- [[KeyCloak-en]]
+- [[SSO-en]]
