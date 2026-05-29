@@ -1,37 +1,23 @@
-# Activation de l’authentification Keycloak dans OpenTheso
+# Activation de l’authentification SSO (OAuth2 / OpenID Connect)
 
 ## Présentation
 
-OpenTheso permet l’authentification via Keycloak grâce au module OAuth2 intégré.
+OpenTheso prend en charge l’authentification Single Sign-On (SSO) via le protocole OAuth2 / OpenID Connect (OIDC).
 
-Le mécanisme est déjà présent dans l’application.
-Pour l’activer, il suffit de modifier le fichier de configuration :
+Cette fonctionnalité est désactivée par défaut et peut être activée dans le fichier de configuration `application-prod.yaml`.
 
-```yaml
-application-prod.yaml
-```
+Les fournisseurs d’identité compatibles incluent notamment :
+- Keycloak
+- Okta
+- Microsoft Entra ID
+- Google Identity Platform
+- tout fournisseur compatible OAuth2 / OIDC
 
 ---
 
-# Configuration de base
+# Activation du module SSO
 
-Dans le fichier `application-prod.yaml`, vérifier la section suivante :
-
-```yaml
-app:
-  security:
-    keycloak-enabled: false  # mettre true pour activer
-```
-
-## Activation du module
-
-Modifier la propriété :
-
-```yaml
-keycloak-enabled: true
-```
-
-Exemple :
+Dans le fichier `application-prod.yaml`, activer le module de sécurité :
 
 ```yaml
 app:
@@ -39,144 +25,7 @@ app:
     keycloak-enabled: true
 ```
 
----
-
-# Activation de la configuration OAuth2
-
-La configuration Keycloak est présente mais commentée par défaut.
-
-## Configuration commentée
-
-```yaml
-# Connexion de KeyCloak
-#  security:
-#    oauth2:
-#      client:
-#        registration:
-#          keycloak:
-#            client-id: opentheso
-#            client-secret:
-#            provider: keycloak
-#            authorization-grant-type: authorization_code
-#            redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"
-#            scope: openid, profile, email
-#        provider:
-#          keycloak:
-#            issuer-uri: https://login.server.net/realms/server
-```
-
-## Configuration active
-
-Décommenter la section et compléter les paramètres nécessaires :
-
-```yaml
-spring:
-  security:
-    oauth2:
-      client:
-        registration:
-          keycloak:
-            client-id: opentheso
-            client-secret: MON_SECRET
-            provider: keycloak
-            authorization-grant-type: authorization_code
-            redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"
-            scope: openid, profile, email
-
-        provider:
-          keycloak:
-            issuer-uri: https://login.server.net/realms/server
-```
-
----
-
-# Paramètres à adapter
-
-## client-id
-
-Nom du client déclaré dans Keycloak.
-
-Exemple :
-
-```yaml
-client-id: opentheso
-```
-
----
-
-## client-secret
-
-Secret généré dans l’interface d’administration Keycloak.
-
-Exemple :
-
-```yaml
-client-secret: xxxxxxxxxxxxxxxxx
-```
-
----
-
-## issuer-uri
-
-URL du realm Keycloak.
-
-Format :
-
-```yaml
-issuer-uri: https://<serveur>/realms/<realm>
-```
-
-Exemple :
-
-```yaml
-issuer-uri: https://login.server.net/realms/server
-```
-
----
-
-# Exemple complet
-
-```yaml
-app:
-  security:
-    keycloak-enabled: true
-
-spring:
-  application:
-    name: opentheso
-
-  security:
-    oauth2:
-      client:
-        registration:
-          keycloak:
-            client-id: opentheso
-            client-secret: MON_SECRET
-            provider: keycloak
-            authorization-grant-type: authorization_code
-            redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"
-            scope: openid, profile, email
-
-        provider:
-          keycloak:
-            issuer-uri: https://login.server.net/realms/server
-```
-
----
-
-# Redémarrage de l’application
-
-Après modification du fichier :
-
-1. Sauvegarder `application-prod.yaml`
-2. Redémarrer OpenTheso
-3. Vérifier l’apparition du bouton ou du mécanisme de connexion Keycloak
-
----
-
-# Désactivation
-
-Pour désactiver Keycloak :
+Pour désactiver l’authentification SSO :
 
 ```yaml
 app:
@@ -184,4 +33,69 @@ app:
     keycloak-enabled: false
 ```
 
-Il est également possible de re-commenter la section OAuth2.
+---
+
+# Configuration OAuth2 / OIDC
+
+Ajouter ou décommenter la section suivante dans `application-prod.yaml` :
+
+```yaml
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          sso:
+            client-id: opentheso
+            client-secret: MON_SECRET
+            provider: sso
+            redirect-uri: "{baseUrl}/login/oauth2/code/sso"
+            scope: openid, profile, email
+
+        provider:
+          sso:
+            issuer-uri: https://login.server.net/realms/server
+```
+
+---
+
+# Paramètres de configuration
+
+| Paramètre | Description |
+|---|---|
+| `client-id` | Identifiant du client déclaré auprès du fournisseur d’identité |
+| `client-secret` | Secret associé au client |
+| `issuer-uri` | URL du fournisseur OAuth2 / OIDC |
+| `scope` | Informations utilisateur demandées |
+
+---
+
+# Exemple avec Keycloak
+
+```yaml
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          sso:
+            client-id: opentheso
+            client-secret: MON_SECRET
+            provider: sso
+            redirect-uri: "{baseUrl}/login/oauth2/code/sso"
+            scope: openid, profile, email
+
+        provider:
+          sso:
+            issuer-uri: https://login.server.net/realms/server
+```
+
+---
+
+# Redémarrage de l’application
+
+Après modification de la configuration :
+
+1. Sauvegarder le fichier `application-prod.yaml`
+2. Redémarrer OpenTheso
+3. Vérifier que l’authentification SSO est disponible sur la page de connexion
